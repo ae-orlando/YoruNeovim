@@ -62,9 +62,9 @@ local function ask_title(prompt, callback)
     end)
 end
 
-local function tracks()
+local function subdirs(path)
     local found = {}
-    local ok, iter = pcall(vim.fs.dir, root .. "/02-notes")
+    local ok, iter = pcall(vim.fs.dir, path)
     if not ok then
         return found
     end
@@ -75,6 +75,14 @@ local function tracks()
     end
     table.sort(found)
     return found
+end
+
+local function tracks()
+    return subdirs(root .. "/02-notes")
+end
+
+local function lab_tracks()
+    return subdirs(root .. "/03-exercises")
 end
 
 local function new_concept()
@@ -94,40 +102,34 @@ local function new_concept()
     end)
 end
 
-local function new_exercise()
-    local available = tracks()
+local function new_lab()
+    local available = lab_tracks()
     if #available == 0 then
-        notify("No tracks found under 02-notes/", vim.log.levels.WARN)
+        notify("No tracks found under 03-exercises/", vim.log.levels.WARN)
         return
     end
 
-    vim.ui.select(available, { prompt = "Exercise track" }, function(track)
+    vim.ui.select(available, { prompt = "Lab track" }, function(track)
         if not track then
             return
         end
-        vim.ui.input({ prompt = "Concept: " }, function(concept)
-            if concept and vim.trim(concept) ~= "" then
-                create({ "exercise", "--track", track, "--concept", vim.trim(concept) })
-            end
-        end)
-    end)
-end
-
-local function new_solution()
-    local available = tracks()
-    if #available == 0 then
-        notify("No tracks found under 02-notes/", vim.log.levels.WARN)
-        return
-    end
-
-    vim.ui.select(available, { prompt = "Solution track" }, function(track)
-        if not track then
-            return
-        end
-        vim.ui.input({ prompt = "Problem slug: " }, function(problem)
-            if problem and vim.trim(problem) ~= "" then
-                create({ "solution", "--track", track, "--problem", vim.trim(problem) })
-            end
+        ask_title("Lab title: ", function(title)
+            vim.ui.input({ prompt = "Lab id (e.g. py-collections): " }, function(lab_id)
+                if not lab_id or vim.trim(lab_id) == "" then
+                    return
+                end
+                vim.ui.input({ prompt = "Prerequisite (optional): " }, function(prerequisite)
+                    if prerequisite == nil then
+                        return
+                    end
+                    local args = { "lab", "--track", track, "--id", vim.trim(lab_id) }
+                    if vim.trim(prerequisite) ~= "" then
+                        vim.list_extend(args, { "--prerequisite", vim.trim(prerequisite) })
+                    end
+                    args[#args + 1] = title
+                    create(args)
+                end)
+            end)
         end)
     end)
 end
@@ -135,10 +137,8 @@ end
 local function new_note(kind)
     if kind == "concept" then
         new_concept()
-    elseif kind == "exercise" then
-        new_exercise()
-    elseif kind == "solution" then
-        new_solution()
+    elseif kind == "lab" then
+        new_lab()
     elseif kind == "project" then
         ask_title("Project title: ", function(title)
             create({ "project", title })
@@ -152,7 +152,8 @@ local function new_note(kind)
     end
 end
 
-local types = { "concept", "exercise", "solution", "project", "evidence", "review" }
+local types = { "concept", "evidence", "review", "project", "lab" }
+M.types = types
 
 local function project_note(path)
     local repo = path and vim.trim(path) or ""
@@ -285,7 +286,7 @@ command("New", function(opts)
     new_note(kind)
 end, {
     nargs = "?",
-    desc = "Create a concept, project, evidence or review note",
+    desc = "Create a concept, evidence, review, project or lab note",
     complete = function()
         return types
     end,

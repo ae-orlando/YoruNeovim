@@ -29,7 +29,7 @@ However, These are some of the reasons I like it so much:
 
 | Feature                    | Keys                                          | Description                                                                                        | Advantage                                                                       |
 | :------------------------- | :-------------------------------------------- | :------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------ |
-| **Notes**                  | `<leader>m` group                             | Capture, journal, concept, evidence, and review notes with auto‑dated markdown templates.          | Quick capture → organized review; templates enforce structure without thinking. |
+| **Notes**                  | `<leader>m` group                             | Capture, journal, concept, evidence, review, project and lab notes from vault templates.            | Quick capture → organized review; templates enforce structure without thinking. |
 | **In‑box / Find / Grep**   | `<leader>mi`, `<leader>mf`, `<leader>mg`      | Snacks picker navigation of `00‑inbox`, the vault, or vault‑wide grep.                             | Locate any note in under two seconds.                                           |
 | **Obsidian integration**   | `<leader>mo`                                  | Opens the current note via `obsidian://open`.                                                      | Seamless switch between Neovim and Obsidian vault.                              |
 | **Task capture**           | `<leader>mT`                                  | Prompts for a task and creates it in taskwarrior.                                                  | Capture ideas from Neovim directly into your task system.                       |
@@ -41,7 +41,7 @@ However, These are some of the reasons I like it so much:
 | **Session management**     | `<leader>Sl`                                  | Saves/restores project sessions.                                                                   | Re‑open exactly where you left off after a break.                               |
 | **Matugen palette**        | —                                             | Wallpaper‑adaptive colors via `matugen.nvim`; fallback to Catppuccin Mocha.                        | Your wallpaper drives the editor theme, or a reliable default out of the box.   |
 | **Markdown reading**       | `zc` / `zo` / `zM` / `zR`                     | Heading bands and fold-on-demand text; folds stay open by default (`foldlevel=99`).                | Readable heading hierarchy; collapsed sections stay identifiable.               |
-| **Exercise / solution**    | `<leader>me`, `<leader>ms`                    | Create exercise and solution notes with track and concept prompts.                                 | Structured practice workflow.                                                   |
+| **Lab scaffolding**        | `<leader>mt` → Lab                            | Prompts for track, lab id and prerequisite; scaffolds `03-exercises/<track>/<NN>-<lab>/README.md`.  | Starts a real lab package instead of a loose note.                              |
 | **Doc images**             | —                                             | Renders Markdown and Obsidian image embeds in floats with the editor background.                   | Images stay readable without leaving the buffer.                                |
 
 ## Prerequisites

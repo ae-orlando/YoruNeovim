@@ -191,6 +191,17 @@ test("all configuration files compile", function()
     end
 end)
 
+test("note picker exposes the current note types", function()
+    local text = table.concat(vim.fn.readfile(root .. "/lua/config/notes.lua"), "\n")
+    assert(not text:find('"exercise"', 1, true), "retired exercise type still present")
+    assert(not text:find('"solution"', 1, true), "retired solution type still present")
+    local block = text:match("local types = {([^}]*)}")
+    assert(block, "missing types table")
+    for _, kind in ipairs({ "concept", "evidence", "review", "project", "lab" }) do
+        assert(block:find('"' .. kind .. '"', 1, true), "missing note type: " .. kind)
+    end
+end)
+
 test("initial colorscheme preserves the transparency boundary", function()
     specs("colorscheme")
     local transparent = { "Normal", "NormalNC", "SignColumn", "FoldColumn", "EndOfBuffer", "MsgArea" }

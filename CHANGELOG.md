@@ -5,7 +5,7 @@
 ### Added
 - Heading bands: full-width, per-level backgrounds derived in OKLCH, with equal perceived strength across levels.
 - Closed-fold text: icon, title, and hidden line count instead of a bare fold marker.
-- Exercise and solution note creation (`<leader>me`, `<leader>ms`) with track and concept prompts.
+- Lab scaffolding (`:New lab`) with track, id and prerequisite prompts.
 - Markdown and Obsidian image embeds render in floats using the editor background.
 - Markdown reading profile: line numbers, cursorline, and fold settings follow editor globals.
 - Markdown-oxide LSP and HTML/CSS language tooling.
