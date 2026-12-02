@@ -205,10 +205,31 @@ end)
 test("initial colorscheme preserves the transparency boundary", function()
     specs("colorscheme")
     local transparent = { "Normal", "NormalNC", "SignColumn", "FoldColumn", "EndOfBuffer", "MsgArea" }
-    local panels = { "NormalFloat", "FloatBorder", "NeoTreeNormal", "SnacksPickerNormal" }
+    local pickers = {
+        "SnacksPicker",
+        "SnacksPickerNormal",
+        "SnacksPickerBox",
+        "SnacksPickerList",
+        "SnacksPickerInput",
+        "SnacksPickerPreview",
+        "SnacksPickerInputBorder",
+    }
+    local picker_borders = {
+        "SnacksPickerBorder",
+        "SnacksPickerBoxBorder",
+        "SnacksPickerListBorder",
+        "SnacksPickerPreviewBorder",
+    }
+    local panels = { "NormalFloat", "FloatBorder", "NeoTreeNormal" }
     local original = { fg = "#abcdef", bg = "#123456", ctermfg = 12, ctermbg = 4, bold = true, italic = true }
     local panel_highlights = {}
     for _, name in ipairs(transparent) do
+        vim.api.nvim_set_hl(0, name, original)
+    end
+    for _, name in ipairs(pickers) do
+        vim.api.nvim_set_hl(0, name, original)
+    end
+    for _, name in ipairs(picker_borders) do
         vim.api.nvim_set_hl(0, name, original)
     end
     for _, name in ipairs(panels) do
@@ -217,11 +238,18 @@ test("initial colorscheme preserves the transparency boundary", function()
     end
     local expected = vim.api.nvim_get_hl(0, { name = "Normal", link = false })
     expected.bg, expected.ctermbg = nil, nil
+    local expected_border = { fg = tonumber("899393", 16) }
     vim.g.colors_name = nil
     vim.api.nvim_exec_autocmds("ColorScheme", { pattern = "matugen", modeline = false })
     eq("matugen", vim.g.colors_name)
     for _, name in ipairs(transparent) do
         eq(expected, vim.api.nvim_get_hl(0, { name = name, link = false }))
+    end
+    for _, name in ipairs(pickers) do
+        eq(expected, vim.api.nvim_get_hl(0, { name = name, link = false }))
+    end
+    for _, name in ipairs(picker_borders) do
+        eq(expected_border, vim.api.nvim_get_hl(0, { name = name, link = false }))
     end
     for _, name in ipairs(panels) do
         eq(panel_highlights[name], vim.api.nvim_get_hl(0, { name = name, link = false }))

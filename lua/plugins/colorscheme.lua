@@ -5,17 +5,64 @@
 -- which wipes it (breaks lualine auto-theme). Restore it post-load.
 local theme_group = vim.api.nvim_create_augroup("YoruColorscheme", { clear = true })
 local transparent_groups = { "Normal", "NormalNC", "SignColumn", "FoldColumn", "EndOfBuffer", "MsgArea" }
+local transparent_picker_groups = {
+    "SnacksPicker",
+    "SnacksPickerNormal",
+    "SnacksPickerBox",
+    "SnacksPickerList",
+    "SnacksPickerInput",
+    "SnacksPickerPreview",
+    "SnacksPickerBorder",
+    "SnacksPickerBoxBorder",
+    "SnacksPickerListBorder",
+    "SnacksPickerInputBorder",
+    "SnacksPickerPreviewBorder",
+}
+-- matugen paints these in base4, which is invisible over the transparent editor.
+-- SnacksPickerBoxBorder is also left empty by Snacks, so it needs an explicit fg.
+local picker_border_groups = {
+    "SnacksPickerBorder",
+    "SnacksPickerBoxBorder",
+    "SnacksPickerListBorder",
+    "SnacksPickerPreviewBorder",
+}
 
-local function clear_editor_backgrounds()
-    -- Neovim leaves the editor transparent; Kitty owns opacity and Hyprland owns blur.
-    -- Floats/pickers/sidebars keep their existing backgrounds.
-    for _, name in ipairs(transparent_groups) do
+local function clear_backgrounds(groups)
+    for _, name in ipairs(groups) do
         local ok, hl = pcall(vim.api.nvim_get_hl, 0, { name = name, link = false })
-        if ok and hl then
+        if ok and hl and (hl.bg ~= nil or hl.ctermbg ~= nil) then
             hl.bg = nil
             hl.ctermbg = nil
             pcall(vim.api.nvim_set_hl, 0, name, hl)
         end
+    end
+end
+
+local function clear_editor_backgrounds()
+    -- Neovim leaves the editor transparent; Kitty owns opacity and Hyprland owns blur.
+    -- Floats/sidebars keep their backgrounds; Snacks pickers match the editor surface.
+    clear_backgrounds(transparent_groups)
+end
+
+local function clear_picker_backgrounds()
+    clear_backgrounds(transparent_picker_groups)
+end
+
+local function picker_border_color()
+    local ok, matugen = pcall(require, "matugen")
+    if ok then
+        local pal = matugen.get_palette()
+        if pal and pal.base7 then
+            return pal.base7
+        end
+    end
+    return "#899393"
+end
+
+local function highlight_picker_borders()
+    local color = picker_border_color()
+    for _, name in ipairs(picker_border_groups) do
+        vim.api.nvim_set_hl(0, name, { fg = color })
     end
 end
 
@@ -25,6 +72,8 @@ vim.api.nvim_create_autocmd("ColorScheme", {
     callback = function()
         vim.g.colors_name = "matugen"
         clear_editor_backgrounds()
+        clear_picker_backgrounds()
+        highlight_picker_borders()
         require("config.syntax").apply()
     end,
 })
@@ -102,6 +151,8 @@ vim.api.nvim_create_autocmd("User", {
         -- Watcher reloads bypass :colorscheme, so no ColorScheme event restores the name.
         vim.g.colors_name = "matugen"
         clear_editor_backgrounds()
+        clear_picker_backgrounds()
+        highlight_picker_borders()
         require("config.syntax").apply()
         if package.loaded["lualine"] then
             local theme = lualine_theme()
