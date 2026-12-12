@@ -4,3 +4,6 @@
 MD013: false
 # Inline HTML is used for centered screenshot captions.
 MD033: false
+# Changelog sections repeat under every version (Added/Changed/Fixed).
+MD024:
+    siblings_only: true
