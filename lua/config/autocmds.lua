@@ -60,8 +60,9 @@ vim.api.nvim_create_autocmd("User", {
 pcall(style_cursorline_nr)
 pcall(style_comments)
 
--- Notes command layer and <leader>m mappings.
-require("config.notes")
+-- Notes command layer and <leader>m mappings. Optional: the starter
+-- checkout ships without lua/config/notes.lua.
+pcall(require, "config.notes")
 require("config.markdown_theme")
 
 -- Markdown reading profile. These options are window-local (plus a few

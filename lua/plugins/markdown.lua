@@ -1,6 +1,7 @@
--- Resolve Markdown and Obsidian image embeds against the vault attachment home.
--- Snacks already parses both ![alt](path) and ![[image.png]]; this only fixes
--- resolution from notes that live in subfolders.
+-- Resolve Markdown and Obsidian image embeds against the note directory,
+-- and against the vault attachment home when the personal notes layer is
+-- present. Snacks already parses both ![alt](path) and ![[image.png]];
+-- this only fixes resolution from notes that live in subfolders.
 local image_cache = {}
 
 local function resolve_image(file, src)
@@ -15,13 +16,15 @@ local function resolve_image(file, src)
         return image_cache[key]
     end
 
-    local root = require("config.notes").root
-    local candidates = {
-        note_dir .. "/" .. src,
-        root .. "/" .. src,
-        root .. "/attachments/" .. src,
-        root .. "/Excalidraw/" .. src,
-    }
+    local ok, notes = pcall(require, "config.notes")
+    local candidates = { note_dir .. "/" .. src }
+    if ok and notes.root then
+        vim.list_extend(candidates, {
+            notes.root .. "/" .. src,
+            notes.root .. "/attachments/" .. src,
+            notes.root .. "/Excalidraw/" .. src,
+        })
+    end
     for _, candidate in ipairs(candidates) do
         if vim.fn.filereadable(candidate) == 1 then
             image_cache[key] = candidate
