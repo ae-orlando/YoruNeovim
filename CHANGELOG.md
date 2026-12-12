@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Removed
+- Heading bands and custom fold text; headings and closed folds use the default render-markdown display again.
+
 ## 0.2.0 (unreleased)
 
 ### Added
