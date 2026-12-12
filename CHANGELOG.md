@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Added
+- Heading indicators moved to the sign column (gitsigns area), with the per-level glyph shown in the gutter instead of on the heading.
+
+### Changed
+- Markdown folding now uses LazyVim's default fold settings; the markdown profile no longer overrides `foldmethod`, `foldexpr`, or `foldcolumn`.
+- `#` markers on headings are concealed, so heading text starts at the left margin.
+
 ### Removed
 - Heading bands and custom fold text; headings and closed folds use the default render-markdown display again.
 

@@ -41,8 +41,14 @@ return {
                 enabled = true,
                 file_types = { "markdown", "quarto" },
                 heading = {
-                    sign = false,
-                    icons = { "󰲡 ", "󰲣 ", "󰲥 ", "󰲧 ", "󰲩 ", "󰲫 " },
+                    -- Level indicator lives in the sign column (gitsigns
+                    -- area) instead of as an inline glyph on the heading.
+                    sign = true,
+                    signs = { "󰲡 ", "󰲣 ", "󰲥 ", "󰲧 ", "󰲩 ", "󰲫 " },
+                    -- Hide the '#' markers with no inline icon; the heading
+                    -- text starts at the left margin.
+                    icons = { "" },
+                    position = "inline",
                     backgrounds = {},
                     border = false,
                 },

@@ -500,6 +500,32 @@ test("cursor-line number retains its original tint independently of syntax", fun
     eq(0xfedcba, vim.api.nvim_get_hl(0, { name = "CursorLineNr" }).fg)
 end)
 
+test("markdown heading indicators live in the sign column", function()
+    local captured
+    replace(package.loaded, "render-markdown", {
+        setup = function(opts)
+            captured = opts
+        end,
+    })
+    specs("markdown")[1].config()
+    eq(true, captured.heading.sign)
+    eq({ "󰲡 ", "󰲣 ", "󰲥 ", "󰲧 ", "󰲩 ", "󰲫 " }, captured.heading.signs)
+    eq({ "" }, captured.heading.icons)
+    eq("inline", captured.heading.position)
+    eq({}, captured.heading.backgrounds)
+    eq(false, captured.heading.border)
+    eq(true, captured.anti_conceal.enabled)
+end)
+
+test("markdown profile leaves LazyVim fold settings alone", function()
+    local profile = table.concat(vim.fn.readfile(root .. "/lua/config/autocmds.lua"), "\n")
+    local body = profile:match("local function apply_markdown_profile.-\nend") or error("markdown profile not found")
+    assert(not body:find("foldmethod", 1, true), "markdown profile must not override foldmethod")
+    assert(not body:find("foldexpr", 1, true), "markdown profile must not override foldexpr")
+    assert(not body:find("foldcolumn", 1, true), "markdown profile must not override foldcolumn")
+    assert(not body:find("foldtext", 1, true), "markdown profile must not override foldtext")
+end)
+
 test("TODO settings inherit picker mappings rather than requiring Telescope", function()
     local entry = specs("todo")[1]
     for _, key in ipairs(entry.keys or {}) do

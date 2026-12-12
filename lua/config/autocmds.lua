@@ -85,9 +85,6 @@ local function apply_markdown_profile()
     vim.opt_local.list = false
     vim.opt_local.textwidth = 0
     vim.opt_local.signcolumn = "auto"
-    vim.opt_local.foldcolumn = "0"
-    vim.opt_local.foldmethod = "expr"
-    vim.opt_local.foldexpr = "v:lua.vim.treesitter.foldexpr()"
     vim.opt_local.formatoptions:remove("t")
 end
 
