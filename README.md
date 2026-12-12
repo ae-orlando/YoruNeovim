@@ -8,6 +8,9 @@
 
 If you just want to read the guide, see the [LazyVim docs](https://www.lazyvim.org/).
 
+> [!TIP]
+> Looking for a leaner base? [YoruNeovim-starter](https://github.com/ae-orlando/YoruNeovim-starter) is this config minus the personal notes/vault layer, published as a GitHub template you can grow into your own.
+
 ## Why Yoru Neovim and not LazyVim
 
 To be honest, I don't really see the reason why anyone else would want to use this config when they can just install the [LazyVim](https://github.com/LazyVim/LazyVim) and have fun setting up the configuration that you like.
@@ -62,10 +65,10 @@ Optional: Matugen writing `~/.config/matugen/themes/nvim-colors.json`, Kitty and
 
 ```bash
 git clone https://github.com/ae-orlando/YoruNeovim.git "${XDG_CONFIG_HOME:-$HOME/.config}/yoru-nvim"
-NVIM_APPNAME=yoru nvim
+NVIM_APPNAME=yoru-nvim nvim
 ```
 
-`NVIM_APPNAME=yoru` keeps Neovim's configuration, plugin data, state, and cache separate from the default `nvim` directories. Keep using that prefix when launching this installation. The Matugen palette path is shared with the desktop, not isolated by the application name.
+`NVIM_APPNAME=yoru-nvim` keeps Neovim's configuration, plugin data, state, and cache separate from the default `nvim` directories. Keep using that prefix when launching this installation. The Matugen palette path is shared with the desktop, not isolated by the application name.
 
 ### Use as your default
 
@@ -80,7 +83,7 @@ On first run, `lua/config/lazy.lua` bootstraps `lazy.nvim`. Allow plugin and too
 
 ## Usage
 
-Start with `NVIM_APPNAME=yoru nvim`, or `nvim` for a default installation. The leader key is **Space**.
+Start with `NVIM_APPNAME=yoru-nvim nvim`, or `nvim` for a default installation. The leader key is **Space**.
 
 ## Screenshots
 
